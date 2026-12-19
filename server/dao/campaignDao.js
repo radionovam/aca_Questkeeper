@@ -12,7 +12,7 @@ const ID_PATTERN = /^[a-f0-9]{32}$/;
 /** Builds the file path of a campaign; throws on invalid id format. */
 function filePathOf(campaignId) {
   if (!ID_PATTERN.test(campaignId)) {
-    throw { code: "invalidCampaignId", message: "campaign id has invalid format" };
+    throw { code: "invalidCampaignId", message: "Campaign id has invalid format" };
   }
   return path.join(campaignFolderPath, `${campaignId}.json`);
 }
@@ -62,7 +62,20 @@ function create(campaign) {
   }
 }
 
+/** Returns one campaign, or null if it does not exist. */
+function get(campaignId) {
+  try {
+    const fileData = fs.readFileSync(filePathOf(campaignId), "utf8");
+    return JSON.parse(fileData);
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw { code: "failedToReadCampaign", message: error.message };
+  }
+}
+
+
 module.exports = {
   list,
   create,
+  get,
 };

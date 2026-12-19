@@ -9,4 +9,8 @@ const CreateAbl = require("../abl/campaign/createAbl");
 
 router.post("/create", CreateAbl);
 
+const GetAbl = require("../abl/campaign/getAbl");
+
+router.get("/get", GetAbl);
+
 module.exports = router;
