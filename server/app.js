@@ -1,0 +1,16 @@
+const express = require("express");
+const app = express();
+const port = 8000;
+
+// Parse JSON and form bodies into req.body
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Health check
+app.get("/", (req, res) => {
+  res.send("Questkeeper API is running.");
+});
+
+app.listen(port, () => {
+  console.log(`Questkeeper listening on port ${port}`);
+});
