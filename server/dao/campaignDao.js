@@ -31,6 +31,38 @@ function list() {
   }
 }
 
+/**
+ * Creates a campaign file, generates id and timestamps.
+ * Throws uniqueNameAlreadyExists if the name is taken.
+ */
+function create(campaign) {
+  try {
+    if (list().some((item) => item.name === campaign.name)) {
+      throw {
+        code: "uniqueNameAlreadyExists",
+        message: "Campaign with given name already exists",
+      };
+    }
+    const now = new Date().toISOString();
+    const newCampaign = {
+      ...campaign,
+      id: crypto.randomBytes(16).toString("hex"),
+      createdAt: now,
+      updatedAt: now,
+    };
+    fs.writeFileSync(
+      filePathOf(newCampaign.id),
+      JSON.stringify(newCampaign),
+      "utf8"
+    );
+    return newCampaign;
+  } catch (error) {
+    if (error.code === "uniqueNameAlreadyExists") throw error;
+    throw { code: "failedToCreateCampaign", message: error.message };
+  }
+}
+
 module.exports = {
   list,
+  create,
 };
