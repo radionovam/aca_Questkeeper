@@ -11,6 +11,9 @@ app.get("/", (req, res) => {
   res.send("Questkeeper API is running.");
 });
 
+const campaignController = require("./controller/campaign");
+app.use("/campaign", campaignController);
+
 app.listen(port, () => {
   console.log(`Questkeeper listening on port ${port}`);
 });
