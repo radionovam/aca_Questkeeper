@@ -66,8 +66,30 @@ function get(questId) {
   }
 }
 
+/**
+ * Merges the sent fields into an existing quest, refreshes updatedAt.
+ * Returns null if the quest does not exist.
+ */
+function update(quest) {
+  try {
+    const currentQuest = get(quest.id);
+    if (!currentQuest) return null;
+
+    const newQuest = {
+      ...currentQuest,
+      ...quest,
+      updatedAt: new Date().toISOString(),
+    };
+    fs.writeFileSync(filePathOf(quest.id), JSON.stringify(newQuest), "utf8");
+    return newQuest;
+  } catch (error) {
+    throw { code: "failedToUpdateQuest", message: error.message };
+  }
+}
+
 module.exports = {
   list,
   create,
   get,
+  update,
 };

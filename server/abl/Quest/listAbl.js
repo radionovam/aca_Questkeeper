@@ -8,7 +8,7 @@ const schema = {
   type: "object",
   properties: {
     campaignId: { type: "string", pattern: "^[a-f0-9]{32}$" },
-    status: { enum: ["open", "inProgress", "completed", "failed"] },
+    status: { enum: ["Active", "Done", "Missed"] },
   },
   additionalProperties: false,
 };

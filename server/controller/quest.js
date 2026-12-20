@@ -1,16 +1,20 @@
 const express = require("express");
 const router = express.Router();
 
-const ListAbl = require("../abl/quest/listAbl");
+const listAbl = require("../abl/quest/listAbl");
 
-router.get("/list", ListAbl);
+router.get("/list", listAbl);
 
 const createAbl = require("../abl/quest/createAbl");
 
 router.post("/create", createAbl);
 
-const GetAbl = require("../abl/quest/getAbl");
+const getAbl = require("../abl/quest/getAbl");
 
-router.get("/get", GetAbl);
+router.get("/get", getAbl);
+
+const updateAbl = require("../abl/quest/updateAbl");
+
+router.post("/update", updateAbl);
 
 module.exports = router;
