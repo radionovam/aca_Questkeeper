@@ -109,10 +109,22 @@ function update(campaign) {
   }
 }
 
+/** Deletes a campaign file; a missing file is not an error. */
+function remove(campaignId) {
+  try {
+    fs.unlinkSync(filePathOf(campaignId));
+    return {};
+  } catch (error) {
+    if (error.code === "ENOENT") return {};
+    throw { code: "failedToRemoveCampaign", message: error.message };
+  }
+}
+
 
 module.exports = {
   list,
   create,
   get,
   update,
+  remove,
 };

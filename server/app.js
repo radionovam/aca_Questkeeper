@@ -14,6 +14,9 @@ app.get("/", (req, res) => {
 const campaignController = require("./controller/campaign");
 app.use("/campaign", campaignController);
 
+const questController = require("./controller/quest");
+app.use("/quest", questController);
+
 app.listen(port, () => {
   console.log(`Questkeeper listening on port ${port}`);
 });

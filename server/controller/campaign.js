@@ -17,4 +17,8 @@ const UpdateAbl = require("../abl/campaign/updateAbl");
 
 router.post("/update", UpdateAbl);
 
+const DeleteAbl = require("../abl/campaign/deleteAbl");
+
+router.post("/delete", DeleteAbl);
+
 module.exports = router;
