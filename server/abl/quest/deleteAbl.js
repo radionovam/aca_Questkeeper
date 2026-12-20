@@ -1,6 +1,7 @@
 const Ajv = require("ajv");
 const ajv = new Ajv();
 
+const campaignDao = require("../../dao/campaignDao");
 const questDao = require("../../dao/questDao");
 
 const schema = {
@@ -25,7 +26,9 @@ function deleteAbl(req, res) {
       });
     }
 
-    if (!questDao.get(reqParams.id)) {
+    // Load the quest first: we need its campaignId after it is deleted
+    const quest = questDao.get(reqParams.id);
+    if (!quest) {
       return res.status(404).json({
         code: "questNotFound",
         message: `Quest with id ${reqParams.id} not found`,
@@ -33,6 +36,8 @@ function deleteAbl(req, res) {
     }
 
     questDao.remove(reqParams.id);
+    // Empty update only refreshes updatedAt: the campaign lost a quest
+    campaignDao.update({ id: quest.campaignId });
     res.json({});
   } catch (e) {
     console.error(e);

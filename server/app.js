@@ -17,6 +17,12 @@ app.use("/campaign", campaignController);
 const questController = require("./controller/quest");
 app.use("/quest", questController);
 
-app.listen(port, () => {
-  console.log(`Questkeeper listening on port ${port}`);
-});
+// Start listening only when run directly (npm start);
+// tests import the app and start it on a random port themselves.
+if (require.main === module) {
+  app.listen(port, () => {
+    console.log(`Questkeeper listening on port ${port}`);
+  });
+}
+
+module.exports = app;

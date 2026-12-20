@@ -48,7 +48,10 @@ function createAbl(req, res) {
       });
     }
 
-    res.json(questDao.create(quest));
+    const created = questDao.create(quest);
+    // Empty update only refreshes updatedAt: the campaign got a new quest
+    campaignDao.update({ id: quest.campaignId });
+    res.json(created);
   } catch (e) {
     console.error(e);
     res.status(500).json({ code: e.code, message: e.message });

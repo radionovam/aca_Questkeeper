@@ -120,7 +120,6 @@ function remove(campaignId) {
   }
 }
 
-
 module.exports = {
   list,
   create,
