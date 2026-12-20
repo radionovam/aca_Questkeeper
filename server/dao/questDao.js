@@ -55,7 +55,19 @@ function create(quest) {
   }
 }
 
+/** Returns one quest, or null if it does not exist. */
+function get(questId) {
+  try {
+    const fileData = fs.readFileSync(filePathOf(questId), "utf8");
+    return JSON.parse(fileData);
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw { code: "failedToReadQuest", message: error.message };
+  }
+}
+
 module.exports = {
   list,
   create,
+  get,
 };
