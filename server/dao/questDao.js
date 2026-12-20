@@ -11,7 +11,7 @@ const ID_PATTERN = /^[a-f0-9]{32}$/;
 /** Builds the file path of a quest; throws on invalid id format. */
 function filePathOf(questId) {
   if (!ID_PATTERN.test(questId)) {
-    throw { code: "invalidQuestId", message: "quest id has invalid format" };
+    throw { code: "invalidQuestId", message: "Quest id has invalid format" };
   }
   return path.join(questFolderPath, `${questId}.json`);
 }
@@ -35,6 +35,27 @@ function list(filter = {}) {
   }
 }
 
+/**
+ * Creates a quest file; generates id and timestamps, status defaults to "Active".
+ */
+function create(quest) {
+  try {
+    const now = new Date().toISOString();
+    const newQuest = {
+      status: "Active", // default, overridden if the caller sends a status
+      ...quest,
+      id: crypto.randomBytes(16).toString("hex"),
+      createdAt: now,
+      updatedAt: now,
+    };
+    fs.writeFileSync(filePathOf(newQuest.id), JSON.stringify(newQuest), "utf8");
+    return newQuest;
+  } catch (error) {
+    throw { code: "failedToCreateQuest", message: error.message };
+  }
+}
+
 module.exports = {
   list,
+  create,
 };
