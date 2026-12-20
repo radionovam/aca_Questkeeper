@@ -2,6 +2,7 @@ const Ajv = require("ajv");
 const ajv = new Ajv();
 
 const campaignDao = require("../../dao/campaignDao");
+const questDao = require("../../dao/questDao");
 
 const schema = {
   type: "object",
@@ -34,8 +35,10 @@ function getAbl(req, res) {
       });
     }
 
-  // return properly filled dtoOut
-    res.json(campaign);
+    // Attach the campaign's quests
+    const questList = questDao.listByCampaignId(campaign.id);
+    res.json({ ...campaign, questList });
+
   } catch (e) {
     console.error(e);
     res.status(500).json({ code: e.code, message: e.message });

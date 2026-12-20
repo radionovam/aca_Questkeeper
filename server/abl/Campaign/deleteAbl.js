@@ -2,6 +2,7 @@ const Ajv = require("ajv");
 const ajv = new Ajv();
 
 const campaignDao = require("../../dao/campaignDao");
+const questDao = require("../../dao/questDao");
 
 const schema = {
   type: "object",
@@ -12,11 +13,14 @@ const schema = {
   additionalProperties: false,
 };
 
-/** POST /campaign/delete  body: { id } -> {} */
+/** POST /campaign/delete  body: { id } -> { deletedQuests: number } 
+ * Cascade: deletes the campaign together with all its quests.
+ */
 function deleteAbl(req, res) {
   try {
     const reqParams = req.body;
 
+    // validate input
     if (!ajv.validate(schema, reqParams)) {
       return res.status(400).json({
         code: "dtoInIsNotValid",
@@ -25,6 +29,7 @@ function deleteAbl(req, res) {
       });
     }
 
+    // campaign must exist
     if (!campaignDao.get(reqParams.id)) {
       return res.status(404).json({
         code: "campaignNotFound",
@@ -32,8 +37,13 @@ function deleteAbl(req, res) {
       });
     }
 
+    // Cascade: delete the quests first, the campaign last.
+    const questList = questDao.listByCampaignId(reqParams.id);
+    questList.forEach((quest) => questDao.remove(quest.id));
+
     campaignDao.remove(reqParams.id);
-    res.json({});
+
+    res.json({deletedQuests: questList.length});
   } catch (e) {
     console.error(e);
     res.status(500).json({ code: e.code, message: e.message });

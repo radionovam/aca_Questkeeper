@@ -98,10 +98,17 @@ function remove(questId) {
   }
 }
 
+/** Returns all quests of one campaign. */
+function listByCampaignId(campaignId) {
+  return list({ campaignId });
+}
+
+
 module.exports = {
   list,
   create,
   get,
   update,
   remove,
+  listByCampaignId,
 };

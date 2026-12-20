@@ -28,7 +28,7 @@ function deleteAbl(req, res) {
     if (!questDao.get(reqParams.id)) {
       return res.status(404).json({
         code: "questNotFound",
-        message: `quest with id ${reqParams.id} not found`,
+        message: `Quest with id ${reqParams.id} not found`,
       });
     }
 
