@@ -73,9 +73,46 @@ function get(campaignId) {
   }
 }
 
+/**
+ * Merges the sent fields into an existing campaign, refreshes updatedAt.
+ * Returns null if the campaign does not exist.
+ */
+function update(campaign) {
+  try {
+    const currentCampaign = get(campaign.id);
+    if (!currentCampaign) return null;
+
+    // Check name uniqueness only when the name really changes
+    if (campaign.name && campaign.name !== currentCampaign.name) {
+      if (list().some((item) => item.name === campaign.name)) {
+        throw {
+          code: "uniqueNameAlreadyExists",
+          message: "exists campaign with given name",
+        };
+      }
+    }
+
+    const newCampaign = {
+      ...currentCampaign,
+      ...campaign,
+      updatedAt: new Date().toISOString(),
+    };
+    fs.writeFileSync(
+      filePathOf(campaign.id),
+      JSON.stringify(newCampaign),
+      "utf8"
+    );
+    return newCampaign;
+  } catch (error) {
+    if (error.code === "uniqueNameAlreadyExists") throw error;
+    throw { code: "failedToUpdateCampaign", message: error.message };
+  }
+}
+
 
 module.exports = {
   list,
   create,
   get,
+  update,
 };

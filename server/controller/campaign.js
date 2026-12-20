@@ -13,4 +13,8 @@ const GetAbl = require("../abl/campaign/getAbl");
 
 router.get("/get", GetAbl);
 
+const UpdateAbl = require("../abl/campaign/updateAbl");
+
+router.post("/update", UpdateAbl);
+
 module.exports = router;

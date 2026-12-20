@@ -20,6 +20,7 @@ function createAbl(req, res) {
   try {
     const data = req.body;
 
+    // validate input
     if (!validate(data)) {
       return res.status(400).json({
         code: "dtoInIsNotValid",

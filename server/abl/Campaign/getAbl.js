@@ -17,6 +17,7 @@ function getAbl(req, res) {
   try {
     const reqParams = req.query; // GET params come from the query string
 
+    // validate input
     if (!ajv.validate(schema, reqParams)) {
       return res.status(400).json({
         code: "dtoInIsNotValid",
@@ -33,6 +34,7 @@ function getAbl(req, res) {
       });
     }
 
+  // return properly filled dtoOut
     res.json(campaign);
   } catch (e) {
     console.error(e);
