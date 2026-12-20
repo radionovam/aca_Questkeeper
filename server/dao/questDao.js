@@ -87,9 +87,21 @@ function update(quest) {
   }
 }
 
+/** Deletes a quest file; a missing file is not an error. */
+function remove(questId) {
+  try {
+    fs.unlinkSync(filePathOf(questId));
+    return {};
+  } catch (error) {
+    if (error.code === "ENOENT") return {};
+    throw { code: "failedToRemoveQuest", message: error.message };
+  }
+}
+
 module.exports = {
   list,
   create,
   get,
   update,
+  remove,
 };
